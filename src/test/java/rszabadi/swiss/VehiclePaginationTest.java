@@ -17,6 +17,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
@@ -226,9 +227,13 @@ class VehiclePaginationTest extends SecuredApiTest {
 
     @Test
     void anEmptySortFallsBackToTheDefault() throws Exception {
+        seed(VehicleStatus.AVAILABLE);
+        int lowestId = vehicleRepository.findAll(Sort.by("id")).get(0).getId().intValue();
+
         mockMvc.perform(get("/vehicles?sort=&size=1"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$", hasSize(1)));
+                .andExpect(jsonPath("$", hasSize(1)))
+                .andExpect(jsonPath("$[0].id").value(lowestId));
     }
 
     @Test
