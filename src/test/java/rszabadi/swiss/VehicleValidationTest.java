@@ -47,6 +47,17 @@ class VehicleValidationTest {
         assertThat(invalidFields(request("Dacia", "Sandero", 2020, 41000, 0)))
                 .containsExactly("price");
     }
-    
-    
+
+    @Test
+    void tooLongBrandOrModelIsRejected() {
+        String tooLong = "x".repeat(256);
+        assertThat(invalidFields(request(tooLong, tooLong, 2020, 41000, 11500)))
+                .containsExactlyInAnyOrder("brand", "model");
+    }
+
+    @Test
+    void absurdYearIsRejected() {
+        assertThat(invalidFields(request("Dacia", "Sandero", 99999, 41000, 11500)))
+                .containsExactly("year");
+    }
 }

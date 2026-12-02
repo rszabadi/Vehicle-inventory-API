@@ -36,45 +36,43 @@ public class VehicleDocument {
 
     private LocalDate expiresOn;
 
-	public Long getId() {
-		return id;
-	}
+    public Long getId() {
+        return id;
+    }
 
-	public void setId(Long id) {
-		this.id = id;
-	}
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-	public Vehicle getVehicle() {
-		return vehicle;
-	}
+    public Vehicle getVehicle() {
+        return vehicle;
+    }
 
-	public void setVehicle(Vehicle vehicle) {
-		this.vehicle = vehicle;
-	}
+    public void setVehicle(Vehicle vehicle) {
+        this.vehicle = vehicle;
+    }
 
-	public DocumentType getType() {
-		return type;
-	}
+    public DocumentType getType() {
+        return type;
+    }
 
-	public void setType(DocumentType type) {
-		this.type = type;
-	}
+    public void setType(DocumentType type) {
+        this.type = type;
+    }
 
-	public DocumentStatus getStatus() {
-		return status;
-	}
+    public DocumentStatus getStatus() {
+        return status;
+    }
 
-	public void setStatus(DocumentStatus status) {
-		this.status = status;
-	}
+    public void setStatus(DocumentStatus status) {
+        this.status = status;
+    }
 
-	public LocalDate getExpiresOn() {
-		return expiresOn;
-	}
+    public LocalDate getExpiresOn() {
+        return expiresOn;
+    }
 
-	public void setExpiresOn(LocalDate expiresOn) {
-		this.expiresOn = expiresOn;
-	}
-
-    // generate getters and setters (Source > Generate Getters and Setters > Select All)
+    public void setExpiresOn(LocalDate expiresOn) {
+        this.expiresOn = expiresOn;
+    }
 }
