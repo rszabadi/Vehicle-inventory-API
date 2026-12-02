@@ -82,7 +82,7 @@ Everything except `/login` needs a login session. Changes (POST, PUT, DELETE) al
 
 | Method | Path | Description |
 |---|---|---|
-| GET | `/vehicles` | List vehicles (optional `?status=AVAILABLE`, `RESERVED` or `SOLD`) |
+| GET | `/vehicles` | List vehicles (optional `status`, `page`, `size` and `sort`, see below) |
 | GET | `/vehicles/{id}` | Get one vehicle (404 if missing) |
 | POST | `/vehicles` | Create a vehicle (400 if invalid) |
 | PUT | `/vehicles/{id}` | Update a vehicle |
@@ -111,6 +111,22 @@ Example response:
 ```
 
 `status` is optional (default `AVAILABLE`), and fields the API doesn't expect, such as `id`, are ignored on create.
+
+#### Paging and sorting
+
+`GET /vehicles` returns every vehicle unless you ask for a page. Add `page` and/or `size` to page the list, and `sort` to order it:
+
+```
+GET /vehicles?status=AVAILABLE&page=0&size=20&sort=price,desc
+```
+
+| Parameter | Meaning |
+|---|---|
+| `page` | Page number, starting at 0 (default 0 once paging is used) |
+| `size` | Page size, 1 to 100 (default 20 once paging is used) |
+| `sort` | `id`, `brand`, `model`, `year`, `km`, `price` or `status`, optionally followed by `,asc` (default) or `,desc`. Equal values are ordered by `id`, so pages never overlap |
+
+The body is still a plain JSON array. The total number of matching vehicles (before paging) is in the `X-Total-Count` response header, so a client can work out the number of pages. A page past the end returns an empty array. Invalid values return `400` in the problem format. The web interface doesn't page yet: it loads everything.
 
 ### Documents
 
